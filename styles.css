@@ -109,7 +109,7 @@ input, textarea { font-family: inherit; font-size: 16px; color: var(--ink); }
 }
 .text-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-2); }
 .text-input::placeholder { color: #b9c3ce; }
-textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
+textarea.text-input { resize: vertical; min-height: 54px; line-height: 1.5; }
 
 .initial-grid {
   display: grid;
@@ -560,7 +560,7 @@ textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
 .chat-log {
   display: flex; flex-direction: column; gap: 9px;
   max-height: 46dvh;
-  min-height: 120px;
+  min-height: 58px;
   overflow-y: auto;
   padding: 4px 2px 8px;
   overscroll-behavior: contain;
@@ -652,6 +652,7 @@ textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
 .note-form { display: flex; flex-direction: column; gap: 8px; }
 .note-form .btn { align-self: flex-end; }
 .note-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.note-list .empty { flex: 1 1 100%; }
 .note {
   flex: 1 1 150px;
   max-width: 380px;
