@@ -651,7 +651,8 @@ textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
 .note-form .btn { align-self: flex-end; }
 .note-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .note {
-  flex: 1 1 calc(50% - 4px);
+  flex: 1 1 150px;
+  max-width: 380px;
   min-width: 140px;
   background: #fff8e4;
   border: 2px solid #f0e0b8;

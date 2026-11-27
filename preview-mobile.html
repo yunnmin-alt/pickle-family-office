@@ -11,6 +11,7 @@
 </style>
 </head>
 <body>
-  <div class="frame"><iframe src="./index.html" title="모바일 미리보기"></iframe></div>
+  <div class="frame"><iframe id="phone" title="모바일 미리보기"></iframe>
+  <script>document.getElementById("phone").src = "./index.html?v=" + Date.now();</script></div>
 </body>
 </html>
