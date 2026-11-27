@@ -196,7 +196,8 @@ async function enterOffice() {
   if (!name) { toast("이름을 적어 주세요"); $("#gate-name").focus(); return; }
   if (name.length > 12) { toast("이름은 12자까지 가능해요"); return; }
 
-  const id = newId();
+  const saved = readProfile();
+  const id = saved?.id || newId();
   const profile = { id, name, initial: gate.initial, color: gate.color };
   writeProfile(profile);
   state.me = profile;
@@ -250,6 +251,7 @@ function subscribeAll() {
   onValue(dbRef(db, "fam/members"), (snap) => {
     state.members = snap.val() || {};
     renderMembers();
+    sweepStaleMembers();
   }, (err) => { console.error(err); toast("가족 목록을 불러오지 못했어요"); });
 
   onValue(query(dbRef(db, "fam/chat"), limitToLast(150)), (snap) => {
@@ -461,6 +463,19 @@ function renderMembers() {
 
   $("#member-count").textContent = `${list.length}명`;
   updatePresence();
+}
+
+let swept = false;
+function sweepStaleMembers() {
+  if (swept || !state.me) return;
+  swept = true;
+  const now = Date.now();
+  Object.entries(state.members).forEach(([id, m]) => {
+    if (id === state.me.id) return;
+    if (m.lastSeen && now - m.lastSeen > 24 * 3600e3) {
+      remove(dbRef(db, `fam/members/${id}`)).catch(() => {});
+    }
+  });
 }
 
 function updatePresence() {
