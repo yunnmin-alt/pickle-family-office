@@ -36,7 +36,7 @@ const COLOR_HEX = COLORS.map((c) => c.hex);
 const SEATS = {
   desk:   { x: 13, y: 34 },
   desk2:  { x: 87, y: 34 },
-  table:  { x: 50, y: 45 },
+  table:  { x: 50, y: 62 },
   lounge: { x: 80, y: 76 },
   coffee: { x: 14, y: 82 },
 };
