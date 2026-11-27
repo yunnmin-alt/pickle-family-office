@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fdf6ec" />
+<meta name="description" content="가족끼리 일정·여행·메모를 나누는 작은 오피스" />
+<title>가족 합동 비서실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fdf6ec'/%3E%3Ccircle cx='32' cy='34' r='17' fill='%2396dcff' stroke='%23394a5c' stroke-width='3'/%3E%3Ccircle cx='26' cy='31' r='2.4' fill='%23394a5c'/%3E%3Ccircle cx='38' cy='31' r='2.4' fill='%23394a5c'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<!-- ============ 입장 화면 ============ -->
+<section id="gate" class="gate">
+  <div class="gate-card">
+    <div class="gate-logo">
+      <span class="logo-gem" aria-hidden="true">ㅇ</span>
+    </div>
+    <h1 class="gate-title">가족 합동 비서실</h1>
+    <p class="gate-sub">우리 가족만의 작은 오피스에<br />이름표를 달고 들어와요 🗝️</p>
+
+    <label class="field-label" for="gate-name">어떻게 불러드릴까요?</label>
+    <input id="gate-name" class="text-input" type="text" maxlength="12" placeholder="예: 엄마, 아빠, 첫째" autocomplete="off" />
+
+    <p class="field-label">내 캐릭터의 글자</p>
+    <div id="gate-initials" class="initial-grid" role="radiogroup" aria-label="캐릭터 글자"></div>
+
+    <p class="field-label">색깔</p>
+    <div id="gate-colors" class="color-row" role="radiogroup" aria-label="캐릭터 색깔"></div>
+
+    <div class="gate-preview" aria-hidden="true">
+      <div class="preview-stage">
+        <div id="gate-preview-char" class="char">
+          <div class="char-body"><span class="char-initial">ㅇ</span><span class="char-face"><i></i><i></i></span></div>
+        </div>
+      </div>
+    </div>
+
+    <button id="gate-enter" class="btn btn-primary btn-block" type="button">비서실 들어가기</button>
+    <p class="gate-note">가입 없이 바로 입장해요. 이름과 캐릭터는 이 기기에 기억됩니다.</p>
+  </div>
+</section>
+
+<!-- ============ 본 화면 ============ -->
+<div id="shell" class="shell" hidden>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div class="brand-text">
+          <strong>가족 합동 비서실</strong>
+          <span id="presence" class="presence">·</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-share" class="icon-btn" type="button" title="초대 링크 복사" aria-label="초대 링크 복사">🔗</button>
+      <button id="btn-me" class="me-btn" type="button" aria-label="내 프로필">
+        <span id="me-gem" class="mini-gem">ㅇ</span>
+        <span id="me-name" class="me-name">나</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="방 이동">
+    <button class="tab is-active" type="button" data-room="office">
+      <span class="tab-ico">🏢</span><span class="tab-label">오피스</span>
+    </button>
+    <button class="tab" type="button" data-room="meeting">
+      <span class="tab-ico">💬</span><span class="tab-label">회의실</span>
+    </button>
+    <button class="tab" type="button" data-room="work">
+      <span class="tab-ico">📝</span><span class="tab-label">작업실</span>
+    </button>
+  </nav>
+
+  <main class="main">
+
+    <!-- ===== 오피스 맵 ===== -->
+    <section id="room-office" class="room">
+      <div class="room-head">
+        <h2 class="room-title">오피스 맵</h2>
+        <p class="room-desc">바닥을 콕 누르면 내 캐릭터가 걸어가요. 캐릭터를 누르면 상태말을 바꿀 수 있어요.</p>
+      </div>
+
+      <div class="office-wrap">
+        <div id="office-stage" class="office-stage" role="application" aria-label="오피스 맵">
+          <svg class="office-art" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bfe6ff" /><stop offset="100%" stop-color="#e8f6ff" />
+              </linearGradient>
+              <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf3e3" /><stop offset="100%" stop-color="#f7e8d2" />
+              </linearGradient>
+              <pattern id="planks" width="100" height="8" patternUnits="userSpaceOnUse">
+                <rect width="100" height="8" fill="#f3e2c8" />
+                <line x1="0" y1="0.6" x2="100" y2="0.6" stroke="#e7d2b2" stroke-width="0.5" />
+                <line x1="0" y1="4" x2="100" y2="4" stroke="#eedcc0" stroke-width="0.4" />
+              </pattern>
+              <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="4" fill="none" /><circle cx="2" cy="2" r="0.35" fill="#e6d3b8" />
+              </pattern>
+            </defs>
+
+            <!-- 바닥 -->
+            <rect x="0" y="0" width="100" height="80" fill="url(#planks)" />
+            <rect x="0" y="0" width="100" height="80" fill="url(#dots)" />
+            <!-- 벽 -->
+            <rect x="0" y="0" width="100" height="13" fill="url(#wall)" />
+            <line x1="0" y1="13" x2="100" y2="13" stroke="#e5cfae" stroke-width="0.6" />
+
+            <!-- 창문 -->
+            <rect x="4" y="2.4" width="24" height="8.6" rx="0.8" fill="#d9eeff" stroke="#c9a97e" stroke-width="0.7" />
+            <rect x="4" y="2.4" width="24" height="8.6" rx="0.8" fill="url(#sky)" opacity="0.85" />
+            <circle cx="22" cy="5.2" r="1.7" fill="#ffe9a8" />
+            <path d="M6 11 C 9 8.6, 12 10.4, 15 9.2 C 18 8, 20 10.4, 26 9.4 L26 11 Z" fill="#cfeacd" />
+            <line x1="16" y1="2.4" x2="16" y2="11" stroke="#c9a97e" stroke-width="0.5" />
+            <line x1="4" y1="6.7" x2="28" y2="6.7" stroke="#c9a97e" stroke-width="0.5" />
+
+            <!-- 벽시계 -->
+            <circle cx="90" cy="6" r="3.1" fill="#fffaf0" stroke="#c9a97e" stroke-width="0.7" />
+            <line x1="90" y1="6" x2="90" y2="3.9" stroke="#8a7052" stroke-width="0.5" />
+            <line x1="90" y1="6" x2="91.6" y2="6.6" stroke="#8a7052" stroke-width="0.5" />
+
+            <!-- 왼쪽 책상 -->
+            <rect x="5" y="16" width="20" height="9" rx="1.2" fill="#d9b98f" />
+            <rect x="5" y="15" width="20" height="2.2" rx="1" fill="#c8a276" />
+            <rect x="9" y="16.6" width="7" height="4.6" rx="0.6" fill="#3d4b5c" />
+            <rect x="9.6" y="17.2" width="5.8" height="3.4" rx="0.3" fill="#8fd3ff" />
+            <rect x="18" y="18.4" width="2.4" height="2.2" rx="0.5" fill="#f2b8c0" />
+            <rect x="15.4" y="19.2" width="1.6" height="1.4" rx="0.4" fill="#fbe6a2" />
+            <rect x="7.5" y="26" width="1.6" height="3" fill="#c8a276" />
+            <rect x="21" y="26" width="1.6" height="3" fill="#c8a276" />
+
+            <!-- 오른쪽 책상 -->
+            <rect x="75" y="16" width="20" height="9" rx="1.2" fill="#d9b98f" />
+            <rect x="75" y="15" width="20" height="2.2" rx="1" fill="#c8a276" />
+            <rect x="78" y="16.6" width="7" height="4.6" rx="0.6" fill="#3d4b5c" />
+            <rect x="78.6" y="17.2" width="5.8" height="3.4" rx="0.3" fill="#b8e6b0" />
+            <rect x="88" y="17.6" width="2.6" height="3.2" rx="0.5" fill="#ffe9a8" />
+            <rect x="88.6" y="15.4" width="1.4" height="2.2" rx="0.4" fill="#f2b8c0" />
+            <rect x="77.5" y="26" width="1.6" height="3" fill="#c8a276" />
+            <rect x="91" y="26" width="1.6" height="3" fill="#c8a276" />
+
+            <!-- 회의 테이블 -->
+            <ellipse cx="50" cy="42" rx="20" ry="9" fill="#e8cba6" />
+            <ellipse cx="50" cy="40.6" rx="20" ry="9" fill="#f0d8b6" stroke="#d3b088" stroke-width="0.6" />
+            <ellipse cx="50" cy="40.6" rx="14" ry="6" fill="#f7e6ca" opacity="0.75" />
+            <rect x="43" y="38" width="5.6" height="3.4" rx="0.5" fill="#fffaf0" stroke="#d3b088" stroke-width="0.35" />
+            <circle cx="55.5" cy="39" r="1.1" fill="#fffaf0" stroke="#d3b088" stroke-width="0.35" />
+            <circle cx="54.5" cy="41.6" r="1.1" fill="#fffaf0" stroke="#d3b088" stroke-width="0.35" />
+            <circle cx="57.2" cy="41.2" r="1.1" fill="#fffaf0" stroke="#d3b088" stroke-width="0.35" />
+            <!-- 의자 -->
+            <rect x="45.4" y="30.4" width="4.4" height="3" rx="1.2" fill="#9fc7b4" />
+            <rect x="45.4" y="47.4" width="4.4" height="3" rx="1.2" fill="#9fc7b4" />
+            <rect x="29.4" y="37.6" width="3" height="4.4" rx="1.2" fill="#9fc7b4" />
+            <rect x="67.4" y="37.6" width="3" height="4.4" rx="1.2" fill="#9fc7b4" />
+
+            <!-- 라운지 소파 -->
+            <rect x="72" y="56" width="22" height="10" rx="2" fill="#a8c8e8" />
+            <rect x="72" y="53.6" width="22" height="4" rx="2" fill="#bcd6ee" />
+            <rect x="74" y="57.6" width="8.4" height="6.4" rx="1.2" fill="#c6dcf1" />
+            <rect x="83.4" y="57.6" width="8.4" height="6.4" rx="1.2" fill="#c6dcf1" />
+            <rect x="70.6" y="56.4" width="2" height="9.6" rx="1" fill="#93b6dc" />
+            <rect x="93.4" y="56.4" width="2" height="9.6" rx="1" fill="#93b6dc" />
+            <!-- 라운지 테이블 -->
+            <ellipse cx="63" cy="62" rx="5" ry="2.4" fill="#e0c49c" />
+            <rect x="61.6" y="58.6" width="2.8" height="1.2" rx="0.4" fill="#fffaf0" stroke="#d3b088" stroke-width="0.3" />
+
+            <!-- 화분 -->
+            <rect x="6" y="52" width="9" height="6" rx="1" fill="#e3b8a0" />
+            <rect x="6" y="51" width="9" height="2" rx="0.8" fill="#efc9b1" />
+            <path d="M10.5 51 C 10.5 47, 7 46, 6.5 45 C 9 44.6, 10.4 46.4, 10.5 48" fill="#9ccfa0" />
+            <path d="M10.5 51 C 10.5 47, 14 46, 14.5 45 C 12 44.6, 10.6 46.4, 10.5 48" fill="#8ec294" />
+            <path d="M10.5 50.6 L 10.5 44" stroke="#7aa87f" stroke-width="0.6" />
+
+            <!-- 커피 바 -->
+            <rect x="6" y="68" width="16" height="6.4" rx="1" fill="#e8d3b4" />
+            <rect x="6" y="67.2" width="16" height="1.6" rx="0.8" fill="#d6bd98" />
+            <rect x="9" y="63.8" width="5" height="3.4" rx="0.6" fill="#5d6b7c" />
+            <rect x="9.6" y="64.6" width="3.8" height="1.4" rx="0.3" fill="#ffd6a5" />
+            <rect x="16.4" y="65" width="2" height="2.2" rx="0.4" fill="#fffaf0" stroke="#d3b088" stroke-width="0.3" />
+
+            <!-- 러그 -->
+            <ellipse cx="30" cy="60" rx="14" ry="7" fill="#f6dfe6" opacity="0.75" />
+            <ellipse cx="30" cy="60" rx="10" ry="5" fill="#fbe9ee" opacity="0.8" />
+
+            <!-- 문 -->
+            <rect x="46" y="4.4" width="9" height="8.6" rx="0.8" fill="#e2c49b" stroke="#c9a97e" stroke-width="0.5" />
+            <circle cx="53.6" cy="9" r="0.5" fill="#8a7052" />
+          </svg>
+
+          <div id="char-layer" class="char-layer"></div>
+          <div id="office-hint" class="office-hint">바닥을 눌러 이동 · 캐릭터를 눌러 상태말</div>
+        </div>
+
+        <div class="seat-row" aria-label="빠른 이동">
+          <button class="chip" type="button" data-seat="desk">🪑 내 자리</button>
+          <button class="chip" type="button" data-seat="table">🫖 회의 테이블</button>
+          <button class="chip" type="button" data-seat="lounge">🛋️ 라운지</button>
+          <button class="chip" type="button" data-seat="coffee">☕ 커피</button>
+        </div>
+      </div>
+
+      <div class="card status-card">
+        <div class="card-head">
+          <h3>내 상태말</h3>
+          <span class="muted">지금 뭐 하고 있는지 한 줄</span>
+        </div>
+        <div class="inline-form">
+          <input id="status-input" class="text-input" type="text" maxlength="60" placeholder="예: 여행 계획 짜는 중 ✈️" autocomplete="off" />
+          <button id="status-save" class="btn btn-primary" type="button">올리기</button>
+        </div>
+        <div id="status-presets" class="quick-row"></div>
+      </div>
+
+      <div class="card member-card">
+        <div class="card-head">
+          <h3>지금 오피스에</h3>
+          <span id="member-count" class="muted">0명</span>
+        </div>
+        <ul id="member-list" class="member-list"></ul>
+      </div>
+    </section>
+
+    <!-- ===== 회의실 ===== -->
+    <section id="room-meeting" class="room" hidden>
+      <div class="room-head">
+        <h2 class="room-title">회의실</h2>
+        <p class="room-desc">안건을 올리고, 한마디씩 의견을 남겨요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>🗳️ 안건 투표</h3>
+          <button id="btn-new-poll" class="btn btn-ghost btn-sm" type="button">+ 안건 올리기</button>
+        </div>
+        <div id="poll-list" class="poll-list"></div>
+        <p id="poll-empty" class="empty">아직 안건이 없어요. 가족 여행지, 저녁 메뉴처럼 결정할 일을 올려 보세요.</p>
+      </div>
+
+      <div class="card chat-card">
+        <div class="card-head">
+          <h3>💬 실시간 한마디</h3>
+          <span class="muted">읽으면 바로 보여요</span>
+        </div>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <input id="chat-input" class="text-input" type="text" maxlength="200" placeholder="한마디 남기기" />
+          <button class="btn btn-primary" type="submit" aria-label="보내기">↑</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== 작업실 ===== -->
+    <section id="room-work" class="room" hidden>
+      <div class="room-head">
+        <h2 class="room-title">작업실</h2>
+        <p class="room-desc">일정·할 일·메모를 한 장에 모아 두는 보드예요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>📅 D-day 카드</h3>
+          <button id="btn-new-event" class="btn btn-ghost btn-sm" type="button">+ 일정 추가</button>
+        </div>
+        <div id="event-list" class="event-list"></div>
+        <p id="event-empty" class="empty">다가오는 일정을 카드로 세워 두면 D-day가 자동으로 세어져요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>✅ 할 일</h3>
+          <span id="todo-count" class="muted">0 / 0</span>
+        </div>
+        <form id="todo-form" class="inline-form" autocomplete="off">
+          <input id="todo-input" class="text-input" type="text" maxlength="100" placeholder="예: 여권 유효기간 확인" />
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+        <ul id="todo-list" class="todo-list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>📌 공유 메모</h3>
+          <span class="muted">작은 정보 하나씩</span>
+        </div>
+        <form id="note-form" class="note-form" autocomplete="off">
+          <textarea id="note-input" class="text-input" rows="2" maxlength="400" placeholder="예: 현관 비밀번호, 와이파이, 장보기 목록…"></textarea>
+          <button class="btn btn-primary" type="submit">남기기</button>
+        </form>
+        <div id="note-list" class="note-list"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ 모달 ============ -->
+<div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+
+<div id="sheet-poll" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-poll-title">
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <h3 id="sheet-poll-title" class="sheet-title">안건 올리기</h3>
+  <label class="field-label" for="poll-q">무엇을 정할까요?</label>
+  <input id="poll-q" class="text-input" type="text" maxlength="70" placeholder="예: 이번 주말 저녁 메뉴" />
+  <p class="field-label">선택지 (2~4개)</p>
+  <div id="poll-opts" class="poll-opts"></div>
+  <div class="sheet-actions">
+    <button class="btn btn-ghost" type="button" data-close-sheet>취소</button>
+    <button id="poll-create" class="btn btn-primary" type="button">올리기</button>
+  </div>
+</div>
+
+<div id="sheet-event" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-event-title">
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <h3 id="sheet-event-title" class="sheet-title">일정 추가</h3>
+  <label class="field-label" for="event-title">일정 이름</label>
+  <input id="event-title" class="text-input" type="text" maxlength="40" placeholder="예: 가족 여행 출발" />
+  <label class="field-label" for="event-date">날짜</label>
+  <input id="event-date" class="text-input" type="date" />
+  <label class="field-label" for="event-memo">메모 (선택)</label>
+  <input id="event-memo" class="text-input" type="text" maxlength="60" placeholder="예: 8시 공항 집합" />
+  <div class="sheet-actions">
+    <button class="btn btn-ghost" type="button" data-close-sheet>취소</button>
+    <button id="event-create" class="btn btn-primary" type="button">추가하기</button>
+  </div>
+</div>
+
+<div id="sheet-me" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-me-title">
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <h3 id="sheet-me-title" class="sheet-title">내 프로필</h3>
+  <label class="field-label" for="me-name-input">이름</label>
+  <input id="me-name-input" class="text-input" type="text" maxlength="12" />
+  <p class="field-label">글자</p>
+  <div id="me-initials" class="initial-grid" role="radiogroup" aria-label="글자"></div>
+  <p class="field-label">색깔</p>
+  <div id="me-colors" class="color-row" role="radiogroup" aria-label="색깔"></div>
+  <div class="sheet-actions">
+    <button class="btn btn-ghost" type="button" data-close-sheet>닫기</button>
+    <button id="me-save" class="btn btn-primary" type="button">저장</button>
+  </div>
+  <button id="me-leave" class="btn btn-text-danger" type="button">오피스에서 나가기</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
