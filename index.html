@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fdf6ec'/%3E%3Ccircle cx='32' cy='34' r='17' fill='%2396dcff' stroke='%23394a5c' stroke-width='3'/%3E%3Ccircle cx='26' cy='31' r='2.4' fill='%23394a5c'/%3E%3Ccircle cx='38' cy='31' r='2.4' fill='%23394a5c'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="./styles.css?v=12" />
+<link rel="stylesheet" href="./styles.css?v=13" />
 </head>
 <body>
 
@@ -305,9 +305,10 @@
           <span class="muted">작은 정보 하나씩</span>
         </div>
         <form id="note-form" class="note-form" autocomplete="off">
-          <textarea id="note-input" class="text-input" rows="2" maxlength="400" placeholder="예: 현관 비밀번호, 와이파이, 장보기 목록…"></textarea>
+          <textarea id="note-input" class="text-input" rows="2" maxlength="400" placeholder="예: 장보기 목록, 여행 준비물, 사야 할 것"></textarea>
           <button class="btn btn-primary" type="submit">남기기</button>
         </form>
+        <p class="note-caution">🔒 링크를 아는 사람은 내용을 볼 수 있어요. 비밀번호·계좌 같은 민감한 정보는 적지 마세요.</p>
         <div id="note-list" class="note-list"></div>
       </div>
     </section>
@@ -365,6 +366,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./app.js?v=12"></script>
+<script type="module" src="./app.js?v=13"></script>
 </body>
 </html>
