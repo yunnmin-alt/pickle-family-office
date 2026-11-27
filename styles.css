@@ -297,6 +297,7 @@ textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
   gap: 10px;
   padding: 10px 14px;
   background: rgba(253, 246, 236, 0.92);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 2px solid var(--line-2);
 }
@@ -358,6 +359,7 @@ textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
   z-index: 40;
   display: flex;
   background: rgba(255, 253, 248, 0.96);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-top: 2px solid var(--line);
   padding-bottom: var(--safe-b);
@@ -670,6 +672,7 @@ textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
 .sheet-backdrop {
   position: fixed; inset: 0;
   background: rgba(57, 66, 77, .32);
+  -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   z-index: 50;
   animation: fade .18s ease-out;
