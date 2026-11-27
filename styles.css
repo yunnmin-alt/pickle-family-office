@@ -646,7 +646,7 @@ textarea.text-input { resize: vertical; min-height: 62px; line-height: 1.5; }
 .todo-by { font-size: 10.5px; color: #b9c3ce; flex-shrink: 0; }
 .todo-del { background: none; border: none; color: #d6c3b8; font-size: 14px; padding: 0 2px; flex-shrink: 0; }
 
-.note-form { display: flex; flex-direction: column; Gap: 8px; }
+.note-form { display: flex; flex-direction: column; gap: 8px; }
 .note-form .btn { align-self: flex-end; }
 .note-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .note {

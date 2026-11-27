@@ -21,9 +21,18 @@ const firebaseConfig = {
 
 const INITIALS = ["ㅇ", "ㅁ", "ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅂ", "ㅅ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
 const COLORS = [
-  "#8fd3ff", "#a7d8ff", "#b7c8ff", "#c9b6ff", "#f0b6e0",
-  "#ffb3c1", "#ffc39b", "#ffe08a", "#c7e59b", "#93d9c2",
+  { hex: "#8fd3ff", name: "하늘" },
+  { hex: "#a7d8ff", name: "물빛" },
+  { hex: "#b7c8ff", name: "파랑" },
+  { hex: "#c9b6ff", name: "보라" },
+  { hex: "#f0b6e0", name: "라일락" },
+  { hex: "#ffb3c1", name: "분홍" },
+  { hex: "#ffc39b", name: "살구" },
+  { hex: "#ffe08a", name: "노랑" },
+  { hex: "#c7e59b", name: "연두" },
+  { hex: "#93d9c2", name: "민트" },
 ];
+const COLOR_HEX = COLORS.map((c) => c.hex);
 const SEATS = {
   desk:   { x: 13, y: 34 },
   desk2:  { x: 87, y: 34 },
@@ -126,23 +135,21 @@ const gate = {
 function buildPicker(container, values, selected, onPick, isColor) {
   container.replaceChildren();
   values.forEach((v) => {
+    const hex = isColor ? v.hex : v;
+    const label = isColor ? v.name : v;
     const b = el("button", {
       type: "button",
       role: "radio",
-      "aria-checked": String(v === selected),
-      title: isColor ? v : v,
+      "aria-checked": String(hex === selected),
+      "aria-label": isColor ? `색깔 ${label}` : `글자 ${label}`,
+      title: label,
     });
-    if (isColor) {
-      b.style.setProperty("--swatch", v);
-      b.setAttribute("aria-label", `색깔 ${v}`);
-    } else {
-      b.textContent = v;
-      b.setAttribute("aria-label", `글자 ${v}`);
-    }
+    if (isColor) b.style.setProperty("--swatch", hex);
+    else b.textContent = hex;
     b.addEventListener("click", () => {
       $$("button", container).forEach((x) => x.setAttribute("aria-checked", "false"));
       b.setAttribute("aria-checked", "true");
-      onPick(v);
+      onPick(hex);
     });
     container.append(b);
   });
@@ -158,14 +165,14 @@ function initGate() {
   const saved = readProfile();
   gate.name = saved?.name || "";
   gate.initial = saved?.initial || INITIALS[0];
-  gate.color = saved?.color || COLORS[0];
+  gate.color = saved?.color || COLOR_HEX[0];
 
   const nameInput = $("#gate-name");
   nameInput.value = gate.name;
   nameInput.addEventListener("input", () => { gate.name = nameInput.value; });
 
   buildPicker($("#gate-initials"), INITIALS, gate.initial, (v) => { gate.initial = v; updateGatePreview(); });
-  buildPicker($("#gate-colors"), COLORS, gate.color, (v) => { gate.color = v; updateGatePreview(); });
+  buildPicker($("#gate-colors"), COLORS, gate.color, (v) => { gate.color = v; updateGatePreview(); }, true);
   updateGatePreview();
 
   $("#gate-enter").addEventListener("click", enterOffice);
@@ -374,7 +381,7 @@ function showRoom(room) {
 function moveMe(x, y) {
   if (!memberRef) return;
   const cx = Math.min(94, Math.max(6, x));
-  const cy = Math.min(90, Math.max(22, y));
+  const cy = Math.min(90, Math.max(26, y));
   update(memberRef, { x: cx, y: cy, lastSeen: Date.now() }).catch(() => toast("이동을 저장하지 못했어요"));
   const me = state.members[state.me.id];
   if (me) {
@@ -640,12 +647,27 @@ function deletePoll(id) {
 }
 
 /* ---------------- 작업실 ---------------- */
+function setEventDate(offsetDays) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  $("#event-date").value = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
 function openEventSheet() {
   $("#event-title").value = "";
   $("#event-memo").value = "";
   const d = new Date();
   d.setDate(d.getDate() + 7);
   $("#event-date").value = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+
+  const quick = $("#event-quick");
+  quick.replaceChildren();
+  [["오늘", 0], ["내일", 1], ["1주 뒤", 7], ["2주 뒤", 14], ["한 달 뒤", 30]].forEach(([label, off]) => {
+    quick.append(el("button", {
+      type: "button", text: label, onclick: () => setEventDate(off),
+    }));
+  });
+
   openSheet("#sheet-event");
   setTimeout(() => $("#event-title").focus(), 120);
 }
@@ -798,7 +820,7 @@ function openMeSheet() {
   const me = state.members[state.me.id] || state.me;
   $("#me-name-input").value = me.name || "";
   buildPicker($("#me-initials"), INITIALS, me.initial, (v) => { openMeSheet._initial = v; });
-  buildPicker($("#me-colors"), COLORS, me.color, (v) => { openMeSheet._color = v; });
+  buildPicker($("#me-colors"), COLORS, me.color, (v) => { openMeSheet._color = v; }, true);
   openMeSheet._initial = me.initial;
   openMeSheet._color = me.color;
   openSheet("#sheet-me");
