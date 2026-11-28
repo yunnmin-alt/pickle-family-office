@@ -464,9 +464,9 @@ function renderMembers() {
         }
       });
       layer.append(node);
-      node.style.left = (m.x ?? 50) + "%";
-      node.style.top = (m.y ?? 40) + "%";
     }
+    node.style.left = (m.x ?? 50) + "%";
+    node.style.top = (m.y ?? 40) + "%";
     node.style.setProperty("--c", m.color || "#8fd3ff");
     $(".char-initial", node).textContent = m.initial || "ㅇ";
     $(".char-bubble", node).textContent = m.status || "";
