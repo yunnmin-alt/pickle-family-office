@@ -283,6 +283,7 @@ function subscribeAll() {
   onValue(dbRef(db, "fam/members"), (snap) => {
     state.members = snap.val() || {};
     renderMembers();
+    snapLegacyDesks();
     sweepStaleMembers();
   }, (err) => { console.error(err); toast("가족 목록을 불러오지 못했어요"); });
 
@@ -498,6 +499,24 @@ function renderMembers() {
 }
 
 let swept = false;
+/* 책상이 2개 → 4개로 늘면서, 예전 책상 자리에 서 있던 캐릭터를 새 자리로 옮겨 줍니다 (한 번만) */
+let legacySnapped = false;
+const LEGACY_DESKS = [
+  { x: 13, y: 34, to: "desk1" },
+  { x: 87, y: 34, to: "desk4" },
+];
+function snapLegacyDesks() {
+  if (legacySnapped || !state.me) return;
+  legacySnapped = true;
+  Object.entries(state.members).forEach(([id, m]) => {
+    if (typeof m.x !== "number" || typeof m.y !== "number") return;
+    const hit = LEGACY_DESKS.find((d) => Math.abs(m.x - d.x) < 1.5 && Math.abs(m.y - d.y) < 1.5);
+    if (!hit) return;
+    const seat = SEATS[hit.to];
+    update(dbRef(db, `fam/members/${id}`), { x: seat.x, y: seat.y }).catch(() => {});
+  });
+}
+
 function sweepStaleMembers() {
   if (swept || !state.me) return;
   swept = true;
