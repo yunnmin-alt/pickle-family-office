@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fdf6ec'/%3E%3Ccircle cx='32' cy='34' r='17' fill='%2396dcff' stroke='%23394a5c' stroke-width='3'/%3E%3Ccircle cx='26' cy='31' r='2.4' fill='%23394a5c'/%3E%3Ccircle cx='38' cy='31' r='2.4' fill='%23394a5c'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="./styles.css?v=13" />
+<link rel="stylesheet" href="./styles.css?v=14" />
 </head>
 <body>
 
@@ -139,25 +139,68 @@
             <line x1="90" y1="6" x2="90" y2="3.9" stroke="#8a7052" stroke-width="0.5" />
             <line x1="90" y1="6" x2="91.6" y2="6.6" stroke="#8a7052" stroke-width="0.5" />
 
-            <!-- 왼쪽 책상 -->
-            <rect x="5" y="16" width="20" height="9" rx="1.2" fill="#d9b98f" />
-            <rect x="5" y="15" width="20" height="2.2" rx="1" fill="#c8a276" />
-            <rect x="9" y="16.6" width="7" height="4.6" rx="0.6" fill="#3d4b5c" />
-            <rect x="9.6" y="17.2" width="5.8" height="3.4" rx="0.3" fill="#8fd3ff" />
-            <rect x="18" y="18.4" width="2.4" height="2.2" rx="0.5" fill="#f2b8c0" />
-            <rect x="15.4" y="19.2" width="1.6" height="1.4" rx="0.4" fill="#fbe6a2" />
-            <rect x="7.5" y="26" width="1.6" height="3" fill="#c8a276" />
-            <rect x="21" y="26" width="1.6" height="3" fill="#c8a276" />
+            <!-- 가족 책상 4개 (왼쪽 2 · 오른쪽 2) -->
+            <!-- 책상 1 -->
+            <g transform="translate(8.5 0)">
+              <ellipse cx="0" cy="27.6" rx="6.6" ry="1.7" fill="#dcc7a6" opacity="0.4" />
+              <rect x="-6" y="16" width="12" height="9" rx="1.1" fill="#d9b98f" />
+              <rect x="-6" y="15" width="12" height="1.9" rx="0.9" fill="#c8a276" />
+              <rect x="-2.7" y="17" width="5.4" height="3.9" rx="0.55" fill="#3d4b5c" />
+              <rect x="-2.2" y="17.4" width="4.4" height="3.1" rx="0.3" fill="#8fd3ff" />
+              <rect x="-1.7" y="21.4" width="3.4" height="1.2" rx="0.35" fill="#fbe6a2" />
+              <rect x="-5.4" y="21.1" width="1.9" height="1.7" rx="0.4" fill="#e3b8a0" />
+              <path d="M-4.45 21.1 C -4.45 19.7, -5.7 19.3, -5.95 18.6 C -4.85 18.55, -4.35 19.3, -4.45 20" fill="#9ccfa0" />
+              <path d="M-4.45 21.1 C -4.45 19.7, -3.2 19.3, -2.95 18.6 C -4.05 18.55, -4.55 19.3, -4.45 20" fill="#8ec294" />
+              <rect x="3.5" y="20.8" width="1.7" height="1.9" rx="0.45" fill="#f2b8c0" />
+              <rect x="-4.9" y="25" width="1.3" height="2.7" fill="#c8a276" />
+              <rect x="3.6" y="25" width="1.3" height="2.7" fill="#c8a276" />
+            </g>
 
-            <!-- 오른쪽 책상 -->
-            <rect x="75" y="16" width="20" height="9" rx="1.2" fill="#d9b98f" />
-            <rect x="75" y="15" width="20" height="2.2" rx="1" fill="#c8a276" />
-            <rect x="78" y="16.6" width="7" height="4.6" rx="0.6" fill="#3d4b5c" />
-            <rect x="78.6" y="17.2" width="5.8" height="3.4" rx="0.3" fill="#b8e6b0" />
-            <rect x="88" y="17.6" width="2.6" height="3.2" rx="0.5" fill="#ffe9a8" />
-            <rect x="88.6" y="15.4" width="1.4" height="2.2" rx="0.4" fill="#f2b8c0" />
-            <rect x="77.5" y="26" width="1.6" height="3" fill="#c8a276" />
-            <rect x="91" y="26" width="1.6" height="3" fill="#c8a276" />
+            <!-- 책상 2 -->
+            <g transform="translate(22.5 0)">
+              <ellipse cx="0" cy="27.6" rx="6.6" ry="1.7" fill="#dcc7a6" opacity="0.4" />
+              <rect x="-6" y="16" width="12" height="9" rx="1.1" fill="#d9b98f" />
+              <rect x="-6" y="15" width="12" height="1.9" rx="0.9" fill="#c8a276" />
+              <rect x="-2.7" y="17" width="5.4" height="3.9" rx="0.55" fill="#3d4b5c" />
+              <rect x="-2.2" y="17.4" width="4.4" height="3.1" rx="0.3" fill="#b8e6b0" />
+              <rect x="-1.7" y="21.4" width="3.4" height="1.2" rx="0.35" fill="#fffaf0" stroke="#d3b088" stroke-width="0.2" />
+              <rect x="2.6" y="20.9" width="2.8" height="2" rx="0.3" fill="#fffaf0" stroke="#d3b088" stroke-width="0.25" />
+              <line x1="3" y1="21.5" x2="5" y2="21.5" stroke="#cfd8e3" stroke-width="0.3" />
+              <line x1="3" y1="22.1" x2="4.7" y2="22.1" stroke="#cfd8e3" stroke-width="0.3" />
+              <rect x="-5.2" y="21" width="1.6" height="1.8" rx="0.45" fill="#ffe08a" />
+              <rect x="-4.9" y="25" width="1.3" height="2.7" fill="#c8a276" />
+              <rect x="3.6" y="25" width="1.3" height="2.7" fill="#c8a276" />
+            </g>
+
+            <!-- 책상 3 -->
+            <g transform="translate(77.5 0)">
+              <ellipse cx="0" cy="27.6" rx="6.6" ry="1.7" fill="#dcc7a6" opacity="0.4" />
+              <rect x="-6" y="16" width="12" height="9" rx="1.1" fill="#d9b98f" />
+              <rect x="-6" y="15" width="12" height="1.9" rx="0.9" fill="#c8a276" />
+              <rect x="-2.7" y="17" width="5.4" height="3.9" rx="0.55" fill="#3d4b5c" />
+              <rect x="-2.2" y="17.4" width="4.4" height="3.1" rx="0.3" fill="#c9b6ff" />
+              <rect x="-1.7" y="21.4" width="3.4" height="1.2" rx="0.35" fill="#fbe6a2" />
+              <rect x="3.6" y="20.7" width="1.8" height="2" rx="0.45" fill="#93d9c2" />
+              <rect x="-5.3" y="20.9" width="1.9" height="1.9" rx="0.35" fill="#fffaf0" stroke="#d3b088" stroke-width="0.2" />
+              <line x1="-4.9" y1="21.5" x2="-3.8" y2="21.5" stroke="#cfd8e3" stroke-width="0.28" />
+              <rect x="-4.9" y="25" width="1.3" height="2.7" fill="#c8a276" />
+              <rect x="3.6" y="25" width="1.3" height="2.7" fill="#c8a276" />
+            </g>
+
+            <!-- 책상 4 -->
+            <g transform="translate(91.5 0)">
+              <ellipse cx="0" cy="27.6" rx="6.6" ry="1.7" fill="#dcc7a6" opacity="0.4" />
+              <rect x="-6" y="16" width="12" height="9" rx="1.1" fill="#d9b98f" />
+              <rect x="-6" y="15" width="12" height="1.9" rx="0.9" fill="#c8a276" />
+              <rect x="-2.7" y="17" width="5.4" height="3.9" rx="0.55" fill="#3d4b5c" />
+              <rect x="-2.2" y="17.4" width="4.4" height="3.1" rx="0.3" fill="#ffe9a8" />
+              <rect x="-1.7" y="21.4" width="3.4" height="1.2" rx="0.35" fill="#fbe6a2" />
+              <rect x="2.9" y="21.7" width="2.6" height="0.8" rx="0.2" fill="#a8c8e8" />
+              <rect x="3.2" y="20.8" width="2.2" height="0.9" rx="0.2" fill="#f2b8c0" />
+              <rect x="-5.4" y="20.9" width="1.7" height="1.9" rx="0.45" fill="#ffc39b" />
+              <rect x="-4.9" y="25" width="1.3" height="2.7" fill="#c8a276" />
+              <rect x="3.6" y="25" width="1.3" height="2.7" fill="#c8a276" />
+            </g>
 
             <!-- 회의 테이블 -->
             <ellipse cx="50" cy="43.2" rx="23" ry="11.2" fill="#e3d9ec" opacity="0.6" />
@@ -212,7 +255,10 @@
         </div>
 
         <div class="seat-row" aria-label="빠른 이동">
-          <button class="chip" type="button" data-seat="desk">🪑 내 자리</button>
+          <button class="chip" type="button" data-seat="desk1">🪑 자리 1</button>
+          <button class="chip" type="button" data-seat="desk2">🪑 자리 2</button>
+          <button class="chip" type="button" data-seat="desk3">🪑 자리 3</button>
+          <button class="chip" type="button" data-seat="desk4">🪑 자리 4</button>
           <button class="chip" type="button" data-seat="table">🫖 회의 테이블</button>
           <button class="chip" type="button" data-seat="lounge">🛋️ 라운지</button>
           <button class="chip" type="button" data-seat="coffee">☕ 커피</button>
@@ -366,6 +412,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./app.js?v=13"></script>
+<script type="module" src="./app.js?v=14"></script>
 </body>
 </html>

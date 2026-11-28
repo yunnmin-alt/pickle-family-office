@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getDatabase, ref as dbRef, onValue, set, update, push, remove,
+  getDatabase, ref as dbRef, get, onValue, set, update, push, remove,
   onDisconnect, serverTimestamp, query, limitToLast
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
@@ -34,12 +34,44 @@ const COLORS = [
 ];
 const COLOR_HEX = COLORS.map((c) => c.hex);
 const SEATS = {
-  desk:   { x: 13, y: 34 },
-  desk2:  { x: 87, y: 34 },
+  desk1:  { x: 8.5,  y: 33 },
+  desk2:  { x: 22.5, y: 33 },
+  desk3:  { x: 77.5, y: 33 },
+  desk4:  { x: 91.5, y: 33 },
   table:  { x: 50, y: 62 },
   lounge: { x: 80, y: 76 },
   coffee: { x: 14, y: 82 },
 };
+const DESK_KEYS = ["desk1", "desk2", "desk3", "desk4"];
+
+/* 내 자리(책상) 정하기 — 이미 서 있는 자리는 비켜서 빈 책상으로 */
+function deskOf(x, y) {
+  if (typeof x !== "number" || typeof y !== "number") return null;
+  let best = null;
+  let bestDist = 11;
+  for (const key of DESK_KEYS) {
+    const s = SEATS[key];
+    const d = Math.hypot(s.x - x, s.y - y);
+    if (d < bestDist) { bestDist = d; best = key; }
+  }
+  return best;
+}
+
+async function pickSeat() {
+  try {
+    const snap = await get(dbRef(db, "fam/members"));
+    const members = snap.val() || {};
+    const taken = new Set();
+    Object.values(members).forEach((m) => {
+      const key = deskOf(m.x, m.y);
+      if (key) taken.add(key);
+    });
+    const free = DESK_KEYS.find((key) => !taken.has(key));
+    return free ? SEATS[free] : SEATS.table;
+  } catch {
+    return SEATS.table;
+  }
+}
 const STATUS_PRESETS = ["회의 중 🫖", "일하는 중 🖥️", "여행 계획 중 ✈️", "쉬는 중 ☕", "잠깐 자리 비움 🚶"];
 
 const LS_KEY = "famoffice.profile.v1";
@@ -211,7 +243,7 @@ async function enterOffice() {
   }
 
   memberRef = dbRef(db, `fam/members/${id}`);
-  const seat = SEATS.table;
+  const seat = await pickSeat();
   try {
     await set(memberRef, {
       name, initial: gate.initial, color: gate.color,
