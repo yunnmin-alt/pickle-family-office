@@ -152,6 +152,7 @@ const state = {
   connected: false,
   room: "office",
   moveTimer: null,
+  sender: "seongyoon",
 };
 
 let db = null;
@@ -262,6 +263,7 @@ async function enterOffice() {
   mg.textContent = gate.initial;
   mg.style.setProperty("--c", gate.color);
 
+  state.sender = startSender(name);
   bindShell();
   subscribeAll();
   startHeartbeat();
@@ -375,11 +377,12 @@ function bindShell() {
     }));
   });
 
-  // 회의실
+  // 회의실 · 채팅
   $("#chat-form").addEventListener("submit", (e) => {
     e.preventDefault();
     sendChat();
   });
+  initChatCompose();
 
   $("#btn-new-poll").addEventListener("click", openPollSheet);
   $("#poll-create").addEventListener("click", createPoll);
@@ -543,39 +546,199 @@ function saveStatus() {
     .catch(() => toast("저장하지 못했어요"));
 }
 
-/* ---------------- 회의실 · 한마디 ---------------- */
+/* ---------------- 회의실 · 채팅 (@멘션) ----------------
+   fam/chat/{pushId} = {
+     sender, senderName, role: "human"|"pickle", text, mentions[],
+     status: { yoonseul|mom-pickle|oppa-pickle: "waiting"|"checking"|"done" },
+     replyTo (선택), ts (ms)
+   }
+--------------------------------------------------------------- */
+const PEOPLE = {
+  seongyoon:    { name: "성윤", token: "@성윤", kind: "human", initial: "ㅇ", color: "#8fd3ff" },
+  mom:          { name: "엄마", token: "@엄마", kind: "human", initial: "ㅁ", color: "#ffb3c1" },
+  brother:      { name: "오빠", token: "@오빠", kind: "human", initial: "ㄱ", color: "#c9b6ff" },
+  yoonseul:     { name: "윤슬", token: "@윤슬", kind: "pickle", initial: "✦", color: "#8fd3ff" },
+  "mom-pickle": { name: "엄마피클", token: "@엄마피클", kind: "pickle", initial: "✦", color: "#ffb3c1" },
+  "oppa-pickle":{ name: "오빠피클", token: "@오빠피클", kind: "pickle", initial: "✦", color: "#c9b6ff" },
+};
+const PICKLE_KEYS = ["yoonseul", "mom-pickle", "oppa-pickle"];
+const STATUS_LABEL = { waiting: "대기중", checking: "확인중", done: "완료" };
+const STATUS_NEXT = { waiting: "checking", checking: "done", done: "waiting" };
+/* 긴 이름부터 매칭해야 @엄마피클이 @엄마로 잘리지 않아요 */
+const MENTION_RE = /@(엄마피클|오빠피클|윤슬|성윤|엄마|오빠|전체)/g;
+const TOKEN_KEY = {};
+Object.entries(PEOPLE).forEach(([k, p]) => { TOKEN_KEY[p.token.slice(1)] = k; });
+TOKEN_KEY["전체"] = "all";
+
+const SENDER_KEY = "famoffice.sender.v1";
+
+function parseMentions(text) {
+  const out = [];
+  const add = (k) => { if (!out.includes(k)) out.push(k); };
+  for (const hit of String(text || "").matchAll(MENTION_RE)) {
+    const key = TOKEN_KEY[hit[1]];
+    if (!key) continue;
+    if (key === "all") PICKLE_KEYS.forEach(add);
+    else add(key);
+  }
+  return out;
+}
+
+function startSender(name) {
+  let saved = null;
+  try { saved = localStorage.getItem(SENDER_KEY); } catch { /* 저장소 꺼짐 */ }
+  if (saved && PEOPLE[saved]) return saved;
+  if (/엄마|어머니|mom/i.test(name || "")) return "mom";
+  if (/오빠|아들|brother/i.test(name || "")) return "brother";
+  return "seongyoon";
+}
+
+function setSender(key) {
+  if (!PEOPLE[key]) return;
+  state.sender = key;
+  try { localStorage.setItem(SENDER_KEY, key); } catch { /* 저장소 꺼짐 */ }
+  $$("#sender-row [data-sender]").forEach((b) => {
+    b.setAttribute("aria-checked", String(b.dataset.sender === key));
+  });
+  renderChat();
+}
+
+function syncMentionChips() {
+  const v = $("#chat-input").value;
+  $$("#mention-row [data-mention]").forEach((b) => {
+    const token = b.dataset.mention === "all" ? "@전체" : PEOPLE[b.dataset.mention].token;
+    b.setAttribute("aria-pressed", String(v.includes(token)));
+  });
+}
+
+function toggleMention(key) {
+  const input = $("#chat-input");
+  const token = key === "all" ? "@전체" : PEOPLE[key].token;
+  let v = input.value;
+  if (v.includes(token)) {
+    v = v.replace(token, "").replace(/[ \t]{2,}/g, " ").trim();
+  } else {
+    v = (v.trim() ? v.trim() + " " : "") + token + " ";
+  }
+  input.value = v;
+  syncMentionChips();
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+}
+
+function initChatCompose() {
+  $$("#sender-row [data-sender]").forEach((b) => {
+    b.addEventListener("click", () => setSender(b.dataset.sender));
+  });
+  $$("#mention-row [data-mention]").forEach((b) => {
+    b.addEventListener("click", () => toggleMention(b.dataset.mention));
+  });
+  $("#chat-input").addEventListener("input", syncMentionChips);
+  setSender(state.sender || "seongyoon");
+  syncMentionChips();
+}
+
 function sendChat() {
   const input = $("#chat-input");
-  const text = input.value.trim();
+  const text = input.value.trim().replace(/[ \t]{2,}/g, " ");
   if (!text) return;
+  if (!state.me) { toast("먼저 비서실에 들어와 주세요"); return; }
+  const who = state.sender || "seongyoon";
+  const person = PEOPLE[who];
+  const mentions = parseMentions(text);
+  const status = {};
+  PICKLE_KEYS.forEach((k) => { if (mentions.includes(k)) status[k] = "waiting"; });
+  const payload = {
+    sender: who,
+    senderName: person.name,
+    role: "human",
+    text: text.slice(0, 300),
+    mentions,
+    ts: Date.now(),
+  };
+  if (Object.keys(status).length) payload.status = status;
   input.value = "";
-  const me = state.me;
-  push(dbRef(db, "fam/chat"), {
-    n: me.name, i: me.initial, c: me.color, u: me.id, t: text.slice(0, 200), ts: serverTimestamp(),
-  }).catch(() => {
+  syncMentionChips();
+  push(dbRef(db, "fam/chat"), payload).catch(() => {
     toast("메시지를 보내지 못했어요");
     input.value = text;
+    syncMentionChips();
   });
+}
+
+function mentionText(text) {
+  const box = el("div", { class: "chat-text" });
+  const src = String(text || "");
+  let last = 0;
+  for (const hit of src.matchAll(MENTION_RE)) {
+    if (hit.index > last) box.append(document.createTextNode(src.slice(last, hit.index)));
+    const isPickle = PEOPLE[TOKEN_KEY[hit[1]]]?.kind === "pickle" || hit[1] === "전체";
+    box.append(el("span", { class: `mention${isPickle ? " is-pickle" : ""}`, text: hit[0] }));
+    last = hit.index + hit[0].length;
+  }
+  if (last < src.length) box.append(document.createTextNode(src.slice(last)));
+  return box;
+}
+
+function cycleStatus(msgId, target, current) {
+  const next = STATUS_NEXT[current] || "waiting";
+  set(dbRef(db, `fam/chat/${msgId}/status/${target}`), next).catch(() => toast("상태를 바꾸지 못했어요"));
+}
+
+function statusBadges(m) {
+  const st = m.status || {};
+  const targets = Object.keys(st).filter((k) => PEOPLE[k] && PEOPLE[k].kind === "pickle");
+  if (!targets.length) return null;
+  const row = el("div", { class: "chat-badges" });
+  targets.forEach((k) => {
+    const s = STATUS_LABEL[st[k]] ? st[k] : "waiting";
+    row.append(el("button", {
+      type: "button",
+      class: `chat-badge is-${s}`,
+      title: `${PEOPLE[k].name} · ${STATUS_LABEL[s]} (눌러서 상태 바꾸기)`,
+      onclick: () => cycleStatus(m.id, k, s),
+    },
+      el("span", { class: "badge-dot" }),
+      el("span", { class: "badge-name", text: PEOPLE[k].name }),
+      el("span", { class: "badge-state", text: STATUS_LABEL[s] }),
+    ));
+  });
+  return row;
 }
 
 function renderChat() {
   const log = $("#chat-log");
+  if (!log) return;
   const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
   log.replaceChildren();
 
   if (!state.chat.length) {
-    log.append(el("p", { class: "empty", text: "아직 나눈 말이 없어요. 먼저 한마디 건네 볼까요?" }));
+    log.append(el("p", { class: "empty", text: "아직 나눈 말이 없어요. @윤슬 을 불러 첫 인사를 건네 볼까요?" }));
     return;
   }
 
+  const byId = new Map(state.chat.map((m) => [m.id, m]));
   state.chat.forEach((m) => {
-    const mine = m.u ? m.u === state.me.id : m.n === state.me.name;
-    log.append(el("div", { class: `chat-msg${mine ? " is-me" : ""}` },
-      mine ? null : gem(m.i, m.c),
-      el("div", { class: "chat-body" },
-        el("p", { class: "chat-who", text: `${m.n || "가족"} · ${relTime(m.ts)}` }),
-        el("div", { class: "chat-text", text: m.t || "" }),
-      ),
+    const kind = m.role === "pickle" ? "pickle" : "human";
+    const person = PEOPLE[m.sender] || {};
+    const name = m.senderName || person.name || "가족";
+    const mine = kind === "human" && m.sender === state.sender;
+    const orig = m.replyTo ? byId.get(m.replyTo) : null;
+
+    const body = el("div", { class: "chat-body" },
+      el("p", { class: "chat-who", text: `${name} · ${relTime(m.ts)}` }),
+    );
+    if (orig) {
+      const quote = String(orig.text || "").slice(0, 40);
+      body.append(el("p", { class: "chat-quote", text: `↳ ${quote}${String(orig.text || "").length > 40 ? "…" : ""}` }));
+    }
+    body.append(mentionText(m.text));
+    const badges = statusBadges(m);
+    if (badges) body.append(badges);
+
+    log.append(el("div", { class: `chat-msg${mine ? " is-me" : ""}${kind === "pickle" ? " is-pickle" : ""}` },
+      gem(person.initial || "ㅇ", person.color || "#cfd8e3"),
+      body,
     ));
   });
 

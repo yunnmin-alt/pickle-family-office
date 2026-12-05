@@ -4,16 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#fdf6ec" />
+<meta name="color-scheme" content="light" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="가족 비서실" />
-<meta name="description" content="가족끼리 일정·여행·메모를 나누는 작은 오피스" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="description" content="가족끼리 일정·여행·메모를 나누고, @윤슬·@엄마피클·@오빠피클에게 말을 거는 작은 오피스" />
 <title>가족 합동 비서실</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fdf6ec'/%3E%3Ccircle cx='32' cy='34' r='17' fill='%2396dcff' stroke='%23394a5c' stroke-width='3'/%3E%3Ccircle cx='26' cy='31' r='2.4' fill='%23394a5c'/%3E%3Ccircle cx='38' cy='31' r='2.4' fill='%23394a5c'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="./styles.css?v=16" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="stylesheet" href="./styles.css?v=17" />
 </head>
 <body>
 
@@ -292,7 +298,7 @@
     <section id="room-meeting" class="room" hidden>
       <div class="room-head">
         <h2 class="room-title">회의실</h2>
-        <p class="room-desc">안건을 올리고, 한마디씩 의견을 남겨요.</p>
+        <p class="room-desc">안건을 올리고, 채팅에서 @윤슬 · @엄마피클 · @오빠피클 을 불러 물어봐요.</p>
       </div>
 
       <div class="card">
@@ -306,13 +312,32 @@
 
       <div class="card chat-card">
         <div class="card-head">
-          <h3>💬 실시간 한마디</h3>
-          <span class="muted">읽으면 바로 보여요</span>
+          <h3>💬 회의실 채팅</h3>
+          <span class="muted">@이름 을 부르면 피클이 답해요</span>
         </div>
+        <p class="chat-privacy">🔒 링크를 아는 사람은 이 대화를 볼 수 있어요. 여권번호·카드번호·연락처·상세주소는 적지 마세요.</p>
+
         <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
         <form id="chat-form" class="chat-form" autocomplete="off">
-          <input id="chat-input" class="text-input" type="text" maxlength="200" placeholder="한마디 남기기" />
-          <button class="btn btn-primary" type="submit" aria-label="보내기">↑</button>
+          <div class="compose-top">
+            <span class="compose-label">보내는 사람</span>
+            <div id="sender-row" class="sender-row" role="radiogroup" aria-label="보내는 사람">
+              <button type="button" class="sender-chip" data-sender="seongyoon" role="radio" aria-checked="true">성윤</button>
+              <button type="button" class="sender-chip" data-sender="mom" role="radio" aria-checked="false">엄마</button>
+              <button type="button" class="sender-chip" data-sender="brother" role="radio" aria-checked="false">오빠</button>
+            </div>
+          </div>
+          <div id="mention-row" class="mention-row" aria-label="멘션 넣기">
+            <button type="button" class="mention-chip" data-mention="yoonseul" aria-pressed="false">@윤슬</button>
+            <button type="button" class="mention-chip" data-mention="mom-pickle" aria-pressed="false">@엄마피클</button>
+            <button type="button" class="mention-chip" data-mention="oppa-pickle" aria-pressed="false">@오빠피클</button>
+            <button type="button" class="mention-chip" data-mention="all" aria-pressed="false">@전체</button>
+          </div>
+          <div class="chat-input-row">
+            <input id="chat-input" class="text-input" type="text" maxlength="300" placeholder="예: @윤슬 2/9 디즈니씨 티켓 좀 봐줘" />
+            <button class="btn btn-primary" type="submit" aria-label="보내기">↑</button>
+          </div>
         </form>
       </div>
     </section>
@@ -412,6 +437,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./app.js?v=16"></script>
+<script type="module" src="./app.js?v=17"></script>
 </body>
 </html>

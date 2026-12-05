@@ -1,0 +1,17 @@
+{
+  "name": "가족 합동 비서실",
+  "short_name": "가족 비서실",
+  "description": "가족끼리 일정·여행·메모를 나누고, @윤슬·@엄마피클·@오빠피클에게 말을 거는 작은 오피스",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf6ec",
+  "theme_color": "#fdf6ec",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
