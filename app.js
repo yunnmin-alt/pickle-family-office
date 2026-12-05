@@ -321,6 +321,9 @@ function subscribeAll() {
 function startHeartbeat() {
   const beat = () => {
     if (!memberRef || !state.connected) return;
+    // 내 항목이 지워졌는데(나가기·정리) 다른 가족만 남아 있으면, 이름 없는 유령으로 다시 만들지 않습니다
+    const others = Object.keys(state.members).filter((id) => id !== state.me.id).length;
+    if (!state.members[state.me.id] && others > 0) return;
     update(memberRef, { lastSeen: Date.now() }).catch(() => {});
   };
   beat();
